@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* ========== Root Variables ========== */
+:root {
+  --color-primary: #3b82f6;
+  --color-primary-muted: #93bbfd;
+  --color-surface: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.04), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  --shadow-elevated: 0 10px 15px -3px rgb(0 0 0 / 0.06), 0 4px 6px -4px rgb(0 0 0 / 0.06);
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+}
+
+/* ========== Animations ========== */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes fadeInScale { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes slideInLeft { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+@keyframes slideInRight { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes dashmove { to { stroke-dashoffset: -20; } }
+@keyframes pulse-ring { 0%,100% { box-shadow: 0 0 0 0 rgba(59,130,246,0.4); } 50% { box-shadow: 0 0 0 10px rgba(59,130,246,0); } }
+
+.fade-in     { animation: fadeIn 0.5s cubic-bezier(.4,0,.2,1) both; }
+.fade-in-d1  { animation: fadeIn 0.5s 0.1s cubic-bezier(.4,0,.2,1) both; }
+.fade-in-d2  { animation: fadeIn 0.5s 0.2s cubic-bezier(.4,0,.2,1) both; }
+.fade-in-d3  { animation: fadeIn 0.5s 0.3s cubic-bezier(.4,0,.2,1) both; }
+.slide-in-left  { animation: slideInLeft 0.4s cubic-bezier(.4,0,.2,1) both; }
+.slide-in-right { animation: slideInRight 0.4s cubic-bezier(.4,0,.2,1) both; }
+.dashed-path    { stroke-dasharray: 6 4; animation: dashmove 1.5s linear infinite; }
+
+/* ========== Scrollbar ========== */
+::-webkit-scrollbar           { width: 6px; height: 6px; background: transparent; }
+::-webkit-scrollbar-thumb     { background: #cbd5e1; border-radius: 9999px; }
+::-webkit-scrollbar-track     { background: transparent; }
+
+/* ========== Print ========== */
+@media print {
+  .no-print { display: none !important; }
+  body      { background: #fff; }
+}
